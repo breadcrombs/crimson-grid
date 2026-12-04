@@ -44,7 +44,27 @@
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "shit"
 	fishing_datum = /datum/fish_source/sewer
-	// reagent_to_extract =
+// CRIMSON EDIT ADDITION START - SEWER SMELL
+	reagent_to_extract = /datum/reagent/water/sewage
+
+/datum/reagent/water/sewage
+	name = "Sewage"
+	description = "Unclean soily water that smells awful."
+	color = "#A52A2A"
+	taste_description = "disgusting soil"
+	chemical_flags = NONE
+
+/datum/reagent/water/sewage/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, metabolization_ratio)
+	. = ..()
+	affected_mob.adjust_tox_loss(0.05 * metabolization_ratio * seconds_per_tick, updating_health = FALSE)
+	return UPDATE_MOB_HEALTH
+
+/datum/reagent/water/sewage/expose_mob(mob/living/exposed_mob, methods = TOUCH, reac_volume)
+	. = ..()
+	if(methods & (TOUCH|VAPOR))
+		ADD_TRAIT(exposed_mob, TRAIT_GRAVE_SMELL, "sewage")
+		addtimer(TRAIT_CALLBACK_REMOVE(exposed_mob, TRAIT_GRAVE_SMELL, "sewage"), 1 MINUTES, TIMER_UNIQUE|TIMER_OVERRIDE)
+// CRIMSON EDIT ADDITION END - SEWER SMELL
 
 /turf/open/water/vamp_sewer/Initialize(mapload)
 	. = ..()
