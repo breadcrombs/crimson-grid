@@ -65,7 +65,7 @@
 		if(npc_source.is_blind())
 			return FALSE
 
-	var/hidden = FALSE //
+	var/hidden = FALSE
 	if(isliving(source))
 		var/mob/living/mob_parent = source
 		if(mob_parent.stat == DEAD)
